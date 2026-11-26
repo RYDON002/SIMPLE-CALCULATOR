@@ -9,10 +9,10 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: hsl(0, 0%, 10%);
+    background-color: #1a1a1a;
     padding: 16px;
     font-family: Arial, sans-serif;
-    color: white;
+    color: #ffffff;
 }
 
 .hidden {
@@ -22,7 +22,7 @@ body {
 #Calculator {
     width: 100%;
     max-width: 340px;
-    background-color: hsl(0, 1%, 20%);
+    background-color: #333333;
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
@@ -43,46 +43,51 @@ body {
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: bold;
-    color: white;
+    color: #ffffff;
 }
 
 #mode-toggle.mode-off {
-    background-color: hsl(0, 72%, 48%);
+    background-color: #dc2626;
 }
 
 #mode-toggle.mode-off:hover {
-    background-color: hsl(0, 72%, 55%);
+    background-color: #ef4444;
 }
 
 #mode-toggle.mode-on {
-    background-color: hsl(142, 65%, 38%);
+    background-color: #16a34a;
 }
 
 #mode-toggle.mode-on:hover {
-    background-color: hsl(142, 65%, 45%);
+    background-color: #22c55e;
 }
 
 #status-msg {
     font-size: 0.78rem;
-    color: hsl(0, 0%, 75%);
+    color: #bfbfbf;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-#status-msg.error {
-    color: hsl(6, 90%, 65%);
+#status-msg.status-ok {
+    color: #4ade80;
+}
+
+#status-msg.error,
+#status-msg.status-warn {
+    color: #f87171;
     font-weight: bold;
 }
 
 #display {
     width: 100%;
     padding: 16px 20px;
-    background-color: hsl(0, 1%, 15%);
+    background-color: #262626;
     border: none;
     font-size: 2rem;
     font-family: monospace;
-    color: white;
+    color: #ffffff;
     text-align: right;
     border-radius: 15px;
     outline: none;
@@ -95,16 +100,19 @@ body {
     padding: 12px 20px 0;
 }
 
-.sci-btn {
+.sci-btn,
+.sci-key {
     width: 100%;
     height: 42px;
     border-radius: 10px;
     font-size: 0.95rem;
-    background-color: hsl(215, 25%, 28%);
+    background-color: #26384d;
+    color: #f8fafc;
 }
 
-.sci-btn:hover {
-    background-color: hsl(215, 25%, 38%);
+.sci-btn:hover,
+.sci-key:hover {
+    background-color: #334b66;
 }
 
 #keys {
@@ -119,37 +127,59 @@ button {
     height: 60px;
     border-radius: 50px;
     border: none;
-    background-color: hsl(0, 1%, 30%);
-    color: white;
+    background-color: #4d4d4d;
+    color: #ffffff;
     font-size: 1.6rem;
     cursor: pointer;
     transition: background-color 0.15s ease, transform 0.08s ease;
 }
 
 button:hover {
-    background-color: hsl(0, 1%, 40%);
+    background-color: #666666;
 }
 
 button:active {
-    background-color: hsl(0, 1%, 50%);
+    background-color: #808080;
     transform: scale(0.97);
 }
 
+button:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
 .Operators {
-    background-color: hsl(39, 100%, 50%);
+    background-color: #ff9900;
 }
 
 .Operators:hover {
-    background-color: hsl(39, 100%, 60%);
+    background-color: #ffad33;
 }
 
 .Operators:active {
-    background-color: hsl(39, 100%, 70%);
+    background-color: #ffc266;
 }
 
-.utility-btn {
-    background-color: hsl(0, 1%, 38%);
+.equal-btn {
+    background-color: #057005;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.equal-btn:hover {
+    background-color: #000000;
+}
+
+.utility-btn,
+.undo-key {
+    background-color: #cc2020;
+    color: #f4f4f5;
     font-size: 1.35rem;
+}
+
+.utility-btn:hover,
+.undo-key:hover {
+    background-color: #e70f0f;
 }
 
 #history-trigger-wrap {
@@ -162,23 +192,23 @@ button:active {
     border-radius: 12px;
     font-size: 0.95rem;
     font-weight: bold;
-    background-color: hsl(210, 35%, 28%);
-    border: 1px solid hsl(210, 35%, 42%);
+    background-color: #2e4863;
+    border: 1px solid #45688c;
 }
 
 #check-history-btn:hover {
-    background-color: hsl(210, 35%, 36%);
+    background-color: #3a5a7a;
 }
 
 /* Dedicated History & Date Page */
 #history-page {
     width: 100%;
     max-width: 440px;
-    background-color: hsl(0, 1%, 17%);
+    background-color: #2b2b2b;
     border-radius: 16px;
     padding: 20px;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-    border: 1px solid hsl(0, 1%, 26%);
+    border: 1px solid #424242;
 }
 
 #history-page-header {
@@ -187,7 +217,7 @@ button:active {
     align-items: flex-start;
     gap: 12px;
     padding-bottom: 14px;
-    border-bottom: 1px solid hsl(0, 1%, 28%);
+    border-bottom: 1px solid #474747;
 }
 
 #history-page-header h2 {
@@ -197,7 +227,7 @@ button:active {
 
 #current-date-subtitle {
     font-size: 0.85rem;
-    color: hsl(142, 60%, 62%);
+    color: #4ade80;
     font-weight: bold;
 }
 
@@ -208,13 +238,13 @@ button:active {
     border-radius: 10px;
     font-size: 0.85rem;
     font-weight: bold;
-    background-color: hsl(39, 100%, 50%);
-    color: hsl(0, 0%, 8%);
+    background-color: #ff9900;
+    color: #141414;
     white-space: nowrap;
 }
 
 #back-to-calc-btn:hover {
-    background-color: hsl(39, 100%, 58%);
+    background-color: #ffad33;
 }
 
 #history-page-actions {
@@ -223,7 +253,7 @@ button:active {
     align-items: center;
     margin: 14px 0 10px;
     font-size: 0.82rem;
-    color: hsl(0, 0%, 72%);
+    color: #b8b8b8;
 }
 
 #clear-history-btn {
@@ -232,11 +262,11 @@ button:active {
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 0.8rem;
-    background-color: hsl(0, 72%, 48%);
+    background-color: #dc2626;
 }
 
 #clear-history-btn:hover {
-    background-color: hsl(0, 72%, 55%);
+    background-color: #ef4444;
 }
 
 #history-list {
@@ -251,9 +281,9 @@ button:active {
 .history-empty {
     text-align: center;
     padding: 24px 12px;
-    color: hsl(0, 0%, 65%);
+    color: #a6a6a6;
     font-size: 0.9rem;
-    background-color: hsl(0, 1%, 22%);
+    background-color: #383838;
     border-radius: 10px;
 }
 
@@ -264,31 +294,31 @@ button:active {
     gap: 12px;
     padding: 10px 12px;
     border-radius: 10px;
-    background-color: hsl(0, 1%, 23%);
-    border-left: 3px solid hsl(39, 100%, 50%);
+    background-color: #3b3b3b;
+    border-left: 3px solid #ff9900;
     cursor: pointer;
 }
 
 .history-item:hover {
-    background-color: hsl(0, 1%, 30%);
+    background-color: #4d4d4d;
 }
 
 .history-expr {
     font-family: monospace;
     font-size: 0.95rem;
-    color: white;
+    color: #ffffff;
     word-break: break-all;
 }
 
 .history-meta {
     text-align: right;
     font-size: 0.75rem;
-    color: hsl(0, 0%, 72%);
+    color: #b8b8b8;
     white-space: nowrap;
 }
 
 .history-date {
     display: block;
     font-weight: bold;
-    color: hsl(210, 80%, 75%);
+    color: #93c5fd;
 }

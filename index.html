@@ -4,35 +4,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
+    <title>HCI Calculator — High Utility &amp; Safety</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <div id="Calculator">
-            <input type="text" id="display" readonly>
+        <div id="top-bar">
+            <button type="button" id="mode-toggle" class="mode-off" onclick="toggleScientificMode()">Scientific: OFF</button>
+            <span id="status-msg" role="status" aria-live="polite">Ready</span>
+        </div>
+
+        <input type="text" id="display" readonly aria-label="Calculator display" placeholder="0">
+
+        <div id="scientific-keys" class="hidden">
+            <button type="button" class="sci-btn" onclick="applyUnary('sqrt')">√x</button>
+            <button type="button" class="sci-btn" onclick="applyUnary('square')">x²</button>
+            <button type="button" class="sci-btn" onclick="applyUnary('sin')">sin</button>
+            <button type="button" class="sci-btn" onclick="applyUnary('cos')">cos</button>
+            <button type="button" class="sci-btn" onclick="applyUnary('tan')">tan</button>
+            <button type="button" class="sci-btn" onclick="applyUnary('log')">log₁₀</button>
+            <button type="button" class="sci-btn" onclick="applyUnary('percent')">%</button>
+            <button type="button" class="sci-btn" onclick="appendToDisplay('3.14159265')">π</button>
+        </div>
 
         <div id="keys">
-            <button onclick="appendToDisplay('+')" class="Operators">+</button>
-            <button onclick="appendToDisplay('7')">7</button>
-            <button onclick="appendToDisplay('8')">8</button>
-            <button onclick="appendToDisplay('9')">9</button>
-            <button onclick="appendToDisplay('-')" class="Operators">-</button>
-            <button onclick="appendToDisplay('4')">4</button>
-            <button onclick="appendToDisplay('5')">5</button>
-            <button onclick="appendToDisplay('6')">6</button>
-            <button onclick="appendToDisplay('*')" class="Operators">*</button>
-            <button onclick="appendToDisplay('1')">1</button>
-            <button onclick="appendToDisplay('2')">2</button>
-            <button onclick="appendToDisplay('3')">3</button>
-            <button onclick="appendToDisplay('/')" class="Operators">/</button>
-            <button onclick="appendToDisplay('0')">0</button>
-            <button onclick="appendToDisplay('.')">.</button>
-            <button onclick="calculate()">=</button>
-            <button onclick="Clear()" class="Operators">C</button>
+            <button type="button" onclick="appendToDisplay('+')" class="Operators">+</button>
+            <button type="button" onclick="appendToDisplay('7')">7</button>
+            <button type="button" onclick="appendToDisplay('8')">8</button>
+            <button type="button" onclick="appendToDisplay('9')">9</button>
+
+            <button type="button" onclick="appendToDisplay('-')" class="Operators">-</button>
+            <button type="button" onclick="appendToDisplay('4')">4</button>
+            <button type="button" onclick="appendToDisplay('5')">5</button>
+            <button type="button" onclick="appendToDisplay('6')">6</button>
+
+            <button type="button" onclick="appendToDisplay('*')" class="Operators">*</button>
+            <button type="button" onclick="appendToDisplay('1')">1</button>
+            <button type="button" onclick="appendToDisplay('2')">2</button>
+            <button type="button" onclick="appendToDisplay('3')">3</button>
+
+            <button type="button" onclick="appendToDisplay('/')" class="Operators">/</button>
+            <button type="button" onclick="appendToDisplay('0')">0</button>
+            <button type="button" onclick="appendToDisplay('.')">.</button>
+            <button type="button" onclick="calculate()">=</button>
+
+            <button type="button" onclick="undoLast()" class="utility-btn" title="Undo last character">⌫</button>
+            <button type="button" onclick="Clear()" class="Operators" style="grid-column: span 3;">C</button>
+        </div>
+
+        <div id="history-trigger-wrap">
+            <button type="button" id="check-history-btn" onclick="openHistoryPage()">Check History</button>
         </div>
     </div>
+
+    <section id="history-page" class="hidden" aria-label="Calculation History and Date">
+        <div id="history-page-header">
+            <div>
+                <h2>Calculation History</h2>
+                <p id="current-date-subtitle"></p>
+            </div>
+            <button type="button" id="back-to-calc-btn" onclick="closeHistoryPage()">← Calculator</button>
+        </div>
+
+        <div id="history-page-actions">
+            <span id="history-count">0 entries</span>
+            <button type="button" id="clear-history-btn" onclick="clearHistory()">Clear History</button>
+        </div>
+
+        <ul id="history-list"></ul>
+    </section>
 
     <script src="index.js"></script>
 </body>

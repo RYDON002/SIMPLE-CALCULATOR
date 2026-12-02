@@ -9,72 +9,251 @@
 </head>
 
 <body>
+    <!-- Backdrop Overlay when Hamburger Drawer is Open -->
+    <div id="drawer-backdrop" class="hidden" onclick="closeDrawer()"></div>
 
-    <div id="Calculator">
-        <div id="top-bar">
-            <button type="button" id="mode-toggle" class="mode-off" onclick="toggleScientificMode()">Scientific: OFF</button>
-            <span id="status-msg" role="status" aria-live="polite">Ready</span>
+    <!-- Slide-Out Hamburger Navigation Drawer -->
+    <aside id="nav-drawer" aria-label="Main menu" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="drawer-title">HCI Calc Menu</span>
+            <button type="button" id="close-drawer-btn" aria-label="Close menu" onclick="closeDrawer()">✕</button>
         </div>
 
-        <input type="text" id="display" readonly aria-label="Calculator display" placeholder="0">
+        <nav class="drawer-links">
+            <button type="button" class="drawer-item active" data-page="Calculator" onclick="showPage('Calculator')">
+                <span>🧮</span> Calculator
+            </button>
+            <button type="button" class="drawer-item" data-page="history-page" onclick="showPage('history-page')">
+                <span>🕒</span> Calculation History
+            </button>
+            <button type="button" class="drawer-item" data-page="converter-page" onclick="showPage('converter-page')">
+                <span>⇄</span> Unit Converter
+            </button>
+            <button type="button" class="drawer-item" data-page="finance-page" onclick="showPage('finance-page')">
+                <span>💳</span> Tip &amp; Bill Split
+            </button>
+            <button type="button" class="drawer-item" data-page="accessibility-page" onclick="showPage('accessibility-page')">
+                <span>♿</span> HCI &amp; Accessibility
+            </button>
+        </nav>
+    </aside>
 
-        <div id="scientific-keys" class="hidden">
-            <button type="button" class="sci-btn" onclick="applyUnary('sqrt')">√x</button>
-            <button type="button" class="sci-btn" onclick="applyUnary('square')">x²</button>
-            <button type="button" class="sci-btn" onclick="applyUnary('sin')">sin</button>
-            <button type="button" class="sci-btn" onclick="applyUnary('cos')">cos</button>
-            <button type="button" class="sci-btn" onclick="applyUnary('tan')">tan</button>
-            <button type="button" class="sci-btn" onclick="applyUnary('log')">log₁₀</button>
-            <button type="button" class="sci-btn" onclick="applyUnary('percent')">%</button>
-            <button type="button" class="sci-btn" onclick="appendToDisplay('3.14159265')">π</button>
-        </div>
+    <main id="app-shell">
+        <!-- Compact Top Header with Hamburger Button (No Scrollbar) -->
+        <header id="menu-header-bar">
+            <button type="button" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleDrawer()">☰</button>
+            <span id="active-page-label">Calculator</span>
+            <span class="header-badge">5 Pages</span>
+        </header>
 
-        <div id="keys">
-            <button type="button" onclick="appendToDisplay('+')" class="Operators">+</button>
-            <button type="button" onclick="appendToDisplay('7')">7</button>
-            <button type="button" onclick="appendToDisplay('8')">8</button>
-            <button type="button" onclick="appendToDisplay('9')">9</button>
-
-            <button type="button" onclick="appendToDisplay('-')" class="Operators">-</button>
-            <button type="button" onclick="appendToDisplay('4')">4</button>
-            <button type="button" onclick="appendToDisplay('5')">5</button>
-            <button type="button" onclick="appendToDisplay('6')">6</button>
-
-            <button type="button" onclick="appendToDisplay('*')" class="Operators">*</button>
-            <button type="button" onclick="appendToDisplay('1')">1</button>
-            <button type="button" onclick="appendToDisplay('2')">2</button>
-            <button type="button" onclick="appendToDisplay('3')">3</button>
-
-            <button type="button" onclick="appendToDisplay('/')" class="Operators">/</button>
-            <button type="button" onclick="appendToDisplay('0')">0</button>
-            <button type="button" onclick="appendToDisplay('.')">.</button>
-            <button type="button" class="equal-btn" onclick="calculate()">=</button>
-
-            <button type="button" onclick="undoLast()" class="utility-btn undo-key" title="Undo last character">⌫</button>
-            <button type="button" onclick="Clear()" class="Operators" style="grid-column: span 3;">C</button>
-        </div>
-
-        <div id="history-trigger-wrap">
-            <button type="button" id="check-history-btn" onclick="openHistoryPage()">Check History</button>
-        </div>
-    </div>
-
-    <section id="history-page" class="hidden" aria-label="Calculation History and Date">
-        <div id="history-page-header">
-            <div>
-                <h2>Calculation History</h2>
-                <p id="current-date-subtitle"></p>
+        <!-- PAGE 1: MAIN CALCULATOR (Unchanged Core Design & Behavior) -->
+        <div id="Calculator" class="app-page">
+            <div id="top-bar">
+                <button type="button" id="mode-toggle" class="mode-off" onclick="toggleScientificMode()">Scientific: OFF</button>
+                <span id="status-msg" role="status" aria-live="polite">Ready</span>
             </div>
-            <button type="button" id="back-to-calc-btn" onclick="closeHistoryPage()">← Calculator</button>
+
+            <input type="text" id="display" readonly aria-label="Calculator display" placeholder="0">
+
+            <div id="scientific-keys" class="hidden">
+                <button type="button" class="sci-btn" onclick="applyUnary('sqrt')">√x</button>
+                <button type="button" class="sci-btn" onclick="applyUnary('square')">x²</button>
+                <button type="button" class="sci-btn" onclick="applyUnary('sin')">sin</button>
+                <button type="button" class="sci-btn" onclick="applyUnary('cos')">cos</button>
+                <button type="button" class="sci-btn" onclick="applyUnary('tan')">tan</button>
+                <button type="button" class="sci-btn" onclick="applyUnary('log')">log₁₀</button>
+                <button type="button" class="sci-btn" onclick="applyUnary('percent')">%</button>
+                <button type="button" class="sci-btn" onclick="appendToDisplay('3.14159265')">π</button>
+            </div>
+
+            <div id="keys">
+                <button type="button" onclick="appendToDisplay('+')" class="Operators">+</button>
+                <button type="button" onclick="appendToDisplay('7')">7</button>
+                <button type="button" onclick="appendToDisplay('8')">8</button>
+                <button type="button" onclick="appendToDisplay('9')">9</button>
+
+                <button type="button" onclick="appendToDisplay('-')" class="Operators">-</button>
+                <button type="button" onclick="appendToDisplay('4')">4</button>
+                <button type="button" onclick="appendToDisplay('5')">5</button>
+                <button type="button" onclick="appendToDisplay('6')">6</button>
+
+                <button type="button" onclick="appendToDisplay('*')" class="Operators">*</button>
+                <button type="button" onclick="appendToDisplay('1')">1</button>
+                <button type="button" onclick="appendToDisplay('2')">2</button>
+                <button type="button" onclick="appendToDisplay('3')">3</button>
+
+                <button type="button" onclick="appendToDisplay('/')" class="Operators">/</button>
+                <button type="button" onclick="appendToDisplay('0')">0</button>
+                <button type="button" onclick="appendToDisplay('.')">.</button>
+                <button type="button" class="equal-btn" onclick="calculate()">=</button>
+
+                <button type="button" onclick="undoLast()" class="utility-btn undo-key" title="Undo last character">⌫</button>
+                <button type="button" onclick="Clear()" class="Operators" style="grid-column: span 3;">C</button>
+            </div>
+
+            <div id="history-trigger-wrap">
+                <button type="button" id="check-history-btn" onclick="showPage('history-page')">Check History</button>
+            </div>
         </div>
 
-        <div id="history-page-actions">
-            <span id="history-count">0 entries</span>
-            <button type="button" id="clear-history-btn" onclick="clearHistory()">Clear History</button>
-        </div>
+        <!-- PAGE 2: CALCULATION HISTORY & LOG -->
+        <section id="history-page" class="app-page hidden" aria-label="Calculation History and Date">
+            <div id="history-page-header">
+                <div>
+                    <h2>Calculation History</h2>
+                    <p id="current-date-subtitle"></p>
+                </div>
+                <button type="button" id="back-to-calc-btn" onclick="showPage('Calculator')">← Calculator</button>
+            </div>
 
-        <ul id="history-list"></ul>
-    </section>
+            <div id="history-page-actions">
+                <span id="history-count">0 entries</span>
+                <div class="action-btn-group">
+                    <button type="button" id="export-history-btn" onclick="exportHistory()">Export</button>
+                    <button type="button" id="clear-history-btn" onclick="clearHistory()">Clear History</button>
+                </div>
+            </div>
+
+            <ul id="history-list"></ul>
+        </section>
+
+        <!-- PAGE 3: UNIT CONVERTER -->
+        <section id="converter-page" class="app-page hidden" aria-label="Unit Converter">
+            <div class="page-header">
+                <div>
+                    <h2>Unit Converter</h2>
+                    <p class="page-subtitle">Instant multi-category metric &amp; imperial conversion</p>
+                </div>
+                <button type="button" class="back-pill-btn" onclick="showPage('Calculator')">← Calculator</button>
+            </div>
+
+            <div class="form-stack">
+                <label class="field-label" for="conv-category">Category</label>
+                <select id="conv-category" class="hci-input" onchange="populateConverterUnits()">
+                    <option value="length">Length (m, km, cm, ft, in)</option>
+                    <option value="mass">Mass / Weight (kg, g, lb, oz)</option>
+                    <option value="temp">Temperature (°C, °F, K)</option>
+                    <option value="data">Digital Storage (MB, GB, KB, TB)</option>
+                </select>
+
+                <label class="field-label" for="conv-input">Value to Convert</label>
+                <input type="number" id="conv-input" class="hci-input" value="1" step="any" oninput="runConversion()">
+
+                <div class="converter-row">
+                    <div class="converter-col">
+                        <label class="field-label" for="conv-from">From</label>
+                        <select id="conv-from" class="hci-input" onchange="runConversion()"></select>
+                    </div>
+
+                    <button type="button" id="swap-units-btn" title="Swap units" onclick="swapConverterUnits()">⇄</button>
+
+                    <div class="converter-col">
+                        <label class="field-label" for="conv-to">To</label>
+                        <select id="conv-to" class="hci-input" onchange="runConversion()"></select>
+                    </div>
+                </div>
+
+                <div class="result-card" aria-live="polite">
+                    <span class="result-label">Converted Result</span>
+                    <strong id="conv-result-value">100</strong>
+                    <span id="conv-result-formula" class="result-note">1 m = 100 cm</span>
+                </div>
+
+                <button type="button" class="primary-wide-btn" onclick="sendConverterToCalc()">Use Result in Calculator</button>
+            </div>
+        </section>
+
+        <!-- PAGE 4: TIP & BILL SPLIT UTILITY -->
+        <section id="finance-page" class="app-page hidden" aria-label="Bill Split and Percentage Calculator">
+            <div class="page-header">
+                <div>
+                    <h2>Tip &amp; Bill Split</h2>
+                    <p class="page-subtitle">Fast group expense &amp; service charge breakdown</p>
+                </div>
+                <button type="button" class="back-pill-btn" onclick="showPage('Calculator')">← Calculator</button>
+            </div>
+
+            <div class="form-stack">
+                <label class="field-label" for="bill-amount">Bill Amount</label>
+                <input type="number" id="bill-amount" class="hci-input" placeholder="e.g. 5000" min="0" step="any" oninput="calculateSplit()">
+
+                <label class="field-label">Select Tip / Service %</label>
+                <div class="preset-row">
+                    <button type="button" class="preset-btn active" data-tip="0" onclick="setTipPreset(0)">0%</button>
+                    <button type="button" class="preset-btn" data-tip="10" onclick="setTipPreset(10)">10%</button>
+                    <button type="button" class="preset-btn" data-tip="15" onclick="setTipPreset(15)">15%</button>
+                    <button type="button" class="preset-btn" data-tip="20" onclick="setTipPreset(20)">20%</button>
+                </div>
+
+                <label class="field-label" for="split-people">Number of People</label>
+                <input type="number" id="split-people" class="hci-input" value="1" min="1" max="100" oninput="calculateSplit()">
+
+                <div class="result-card" aria-live="polite">
+                    <div class="split-line">
+                        <span>Tip Amount:</span>
+                        <strong id="tip-output">0.00</strong>
+                    </div>
+                    <div class="split-line">
+                        <span>Total Bill:</span>
+                        <strong id="total-bill-output">0.00</strong>
+                    </div>
+                    <div class="split-line highlight">
+                        <span>Per Person:</span>
+                        <strong id="per-person-output">0.00</strong>
+                    </div>
+                </div>
+
+                <button type="button" class="primary-wide-btn" onclick="sendSplitToCalc()">Send Per-Person Amount to Calculator</button>
+            </div>
+        </section>
+
+        <!-- PAGE 5: HCI ACCESSIBILITY, SETTINGS & DOCUMENTATION -->
+        <section id="accessibility-page" class="app-page hidden" aria-label="HCI Accessibility and User Guide">
+            <div class="page-header">
+                <div>
+                    <h2>HCI &amp; Accessibility</h2>
+                    <p class="page-subtitle">User control, visual comfort &amp; usability principles</p>
+                </div>
+                <button type="button" class="back-pill-btn" onclick="showPage('Calculator')">← Calculator</button>
+            </div>
+
+            <div class="form-stack">
+                <div class="setting-row">
+                    <div>
+                        <strong>Visual Contrast Theme</strong>
+                        <p class="setting-desc">Switch between Dark Mode and High-Contrast Light Mode</p>
+                    </div>
+                    <button type="button" id="theme-toggle-btn" class="setting-toggle-btn" onclick="toggleTheme()">Dark Mode</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Text &amp; Button Scale</strong>
+                        <p class="setting-desc">Enlarge interface text for low-vision accessibility</p>
+                    </div>
+                    <button type="button" id="scale-toggle-btn" class="setting-toggle-btn" onclick="toggleLargeText()">Normal (100%)</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Auditory Key Feedback</strong>
+                        <p class="setting-desc">Subtle click tone for multimodal sensory confirmation</p>
+                    </div>
+                    <button type="button" id="sound-toggle-btn" class="setting-toggle-btn" onclick="toggleSound()">Sound: OFF</button>
+                </div>
+
+                <div class="hci-info-box">
+                    <h3>Applied HCI Principles</h3>
+                    <ul>
+                        <li><strong>Error Prevention:</strong> Blocks duplicate operators, double decimals, division by zero, and negative square roots before execution.</li>
+                        <li><strong>Visibility of System Status:</strong> Real-time ARIA status banner announces every state and error clearly.</li>
+                        <li><strong>User Control &amp; Freedom:</strong> Dedicated <code>⌫</code> undo key, confirmation before clearing history, and one-tap result reuse.</li>
+                        <li><strong>Keyboard Shortcuts:</strong> <code>0-9</code>, <code>+ - * / .</code>, <code>Enter</code> (=), <code>Backspace</code> (⌫), <code>Esc</code> (Clear/Close).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script src="index.js"></script>
 </body>
